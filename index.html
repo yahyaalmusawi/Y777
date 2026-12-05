@@ -1,519 +1,715 @@
-
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>فاطمة نبض قلبي ❤️</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فاطمة نبض قلبي ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --neon-pink: #ff4d94;
+      --neon-rose: #ff1e7a;
+      --sun-gold: #ffd97d;
+      --sun-warm: #ff9ebb;
+      --neon-green: #39ff14;
+    }
 
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-<style>
-* {
-  box-sizing: border-box;
-}
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #050816;
+      font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  overflow: hidden;
-  font-family: 'Cairo', sans-serif;
-  color: white;
+    /* Background moonlit glowing beach canvas */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+    }
 
-  background:
-    linear-gradient(180deg, rgba(9,5,28,.35), rgba(12,4,30,.55)),
-    url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2000&q=90")
-    center/cover no-repeat fixed;
-}
+    /* Particle burst canvas for roses & hearts */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 20;
+      pointer-events: none;
+      display: block;
+    }
 
-/* تعتيم الخلفية */
+    /* Main stage */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(
-    ellipse at center,
-    transparent 10%,
-    rgba(8,2,25,.55) 100%
-  );
-  pointer-events: none;
-  z-index: 1;
-}
+    /* Sunlight halo & rotating sunbeams emanating from the central phrase */
+    .sunlight-core {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(86vw, 660px);
+      height: min(86vw, 660px);
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(
+        circle,
+        rgba(255, 224, 140, 0.32) 0%,
+        rgba(255, 130, 180, 0.16) 28%,
+        rgba(255, 196, 110, 0.07) 52%,
+        rgba(255, 196, 110, 0) 74%
+      );
+      filter: blur(2px);
+      animation: sunBreathe 4.5s ease-in-out infinite;
+    }
 
-/* المشهد الرئيسي */
+    .sunbeams {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(92vw, 720px);
+      height: min(92vw, 720px);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      pointer-events: none;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 226, 145, 0.12) 0deg 8deg,
+        rgba(255, 226, 145, 0) 8deg 28deg
+      );
+      -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 10%, rgba(0, 0, 0, 0.35) 48%, transparent 72%);
+      mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 10%, rgba(0, 0, 0, 0.35) 48%, transparent 72%);
+      animation: rotateBeams 42s linear infinite;
+    }
 
-.scene {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2;
-}
+    @keyframes sunBreathe {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(0.96);
+        opacity: 0.85;
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.06);
+        opacity: 1;
+      }
+    }
 
-/* مركز الإشعاع */
+    @keyframes rotateBeams {
+      from {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
 
-.center-love {
-  position: absolute;
-  z-index: 10;
-  text-align: center;
-  cursor: pointer;
-  padding: 22px;
-  user-select: none;
-  animation: heartbeat 2s infinite;
-}
+    /* Orbiting words container */
+    .orbit-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
 
-.center-love h1 {
-  font-family: 'Amiri', serif;
-  font-size: clamp(32px, 7vw, 65px);
-  color: white;
-  white-space: nowrap;
+    .orbit-word {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      font-family: 'Aref Ruqaa', 'Tajawal', serif;
+      font-weight: 700;
+      font-size: clamp(0.95rem, 2.3vw, 1.45rem);
+      color: #fff6dc;
+      white-space: nowrap;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 223, 140, 0.35);
+      background: radial-gradient(circle at center, rgba(255, 215, 130, 0.16), rgba(20, 12, 36, 0.25));
+      text-shadow:
+        0 0 6px rgba(255, 240, 185, 0.95),
+        0 0 14px rgba(255, 200, 100, 0.8),
+        0 0 26px rgba(255, 130, 175, 0.55);
+      box-shadow: 0 0 16px rgba(255, 214, 120, 0.2);
+      will-change: transform, opacity, filter;
+      transition: filter 0.3s ease;
+    }
 
-  text-shadow:
-    0 0 5px white,
-    0 0 12px #ff4da6,
-    0 0 25px #ff168b,
-    0 0 50px #ff168b;
+    /* Central neon phrase with clear borders */
+    .center-phrase-btn {
+      position: relative;
+      z-index: 15;
+      appearance: none;
+      cursor: pointer;
+      outline: none;
+      padding: clamp(14px, 2.8vw, 22px) clamp(24px, 4.8vw, 44px);
+      border-radius: 999px;
+      border: 2.5px solid rgba(255, 180, 215, 0.95);
+      background: radial-gradient(
+        circle at center,
+        rgba(60, 14, 48, 0.72) 0%,
+        rgba(20, 8, 34, 0.82) 100%
+      );
+      box-shadow:
+        0 0 10px rgba(255, 120, 185, 0.9),
+        0 0 26px rgba(255, 45, 130, 0.75),
+        0 0 54px rgba(255, 200, 110, 0.45),
+        inset 0 0 16px rgba(255, 150, 205, 0.45);
+      animation: heartBeatGlow 2.8s ease-in-out infinite;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
 
-  -webkit-text-stroke: .5px #ffc3e1;
+    .center-phrase-btn:hover {
+      transform: scale(1.04);
+      box-shadow:
+        0 0 14px rgba(255, 195, 225, 1),
+        0 0 34px rgba(255, 45, 130, 0.92),
+        0 0 70px rgba(255, 215, 125, 0.65),
+        inset 0 0 22px rgba(255, 180, 220, 0.65);
+    }
 
-  animation: sunGlow 2.5s ease-in-out infinite alternate;
-}
+    .center-phrase-btn:active {
+      transform: scale(0.95);
+    }
 
-@keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.045); }
-}
+    .center-phrase-text {
+      display: inline-block;
+      font-family: 'Aref Ruqaa', 'Amiri', 'Traditional Arabic', serif;
+      font-weight: 700;
+      font-size: clamp(1.55rem, 4.4vw, 3.1rem);
+      line-height: 1.35;
+      color: #fff5fa;
+      -webkit-text-stroke: 1.2px rgba(255, 120, 185, 0.95);
+      text-shadow:
+        0 0 4px #ffffff,
+        0 0 10px #ff99c8,
+        0 0 22px #ff2e88,
+        0 0 40px #ff1e7a,
+        0 0 65px #ffd27d;
+      letter-spacing: 0.02em;
+    }
 
-@keyframes sunGlow {
-  from {
-    filter: drop-shadow(0 0 8px #ff7bbd);
-  }
-  to {
-    filter:
-      drop-shadow(0 0 15px white)
-      drop-shadow(0 0 28px #ff55ad);
-  }
-}
+    @keyframes heartBeatGlow {
+      0%, 100% {
+        transform: scale(1);
+      }
+      14% {
+        transform: scale(1.035);
+      }
+      28% {
+        transform: scale(1);
+      }
+      42% {
+        transform: scale(1.025);
+      }
+      70% {
+        transform: scale(1);
+      }
+    }
 
-/* المدار الدائري */
+    /* Subtle tap hint */
+    .tap-hint {
+      position: fixed;
+      bottom: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      font-size: 0.85rem;
+      color: rgba(255, 232, 242, 0.72);
+      letter-spacing: 0.02em;
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+      white-space: nowrap;
+    }
 
-.orbit {
-  position: absolute;
-  width: min(82vw, 550px);
-  height: min(82vw, 550px);
-  border-radius: 50%;
-  animation: rotate 45s linear infinite;
-  z-index: 3;
-}
+    /* Designer signature: small neon green Y with continuous circular pulse */
+    .designer-mark {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
 
-@keyframes rotate {
-  to { transform: rotate(360deg); }
-}
+    .designer-y {
+      position: relative;
+      z-index: 2;
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #b8ffaa;
+      -webkit-text-stroke: 0.6px #39ff14;
+      text-shadow:
+        0 0 5px #39ff14,
+        0 0 12px #39ff14,
+        0 0 24px #00e640;
+    }
 
-/* طبقة الأشعة المستقلة */
+    .y-pulse {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.8px solid rgba(57, 255, 20, 0.85);
+      box-shadow: 0 0 10px rgba(57, 255, 20, 0.65);
+      transform: translate(-50%, -50%) scale(0.7);
+      opacity: 0;
+      animation: greenPulse 2.4s cubic-bezier(0.2, 0.65, 0.35, 1) infinite;
+    }
 
-.rays {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-  z-index: 1;
-}
+    .y-pulse.delay-1 {
+      animation-delay: 0.8s;
+    }
 
-/* كل شعاع يبدأ من المركز */
+    .y-pulse.delay-2 {
+      animation-delay: 1.6s;
+    }
 
-.ray {
-  stroke: url(#rayGradient);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  fill: none;
+    @keyframes greenPulse {
+      0% {
+        transform: translate(-50%, -50%) scale(0.7);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(3.4);
+        opacity: 0;
+      }
+    }
 
-  filter:
-    drop-shadow(0 0 4px #ffb5df)
-    drop-shadow(0 0 9px #ff8ac9);
-
-  stroke-dasharray: 12 7;
-  animation: rayFlow 3s linear infinite,
-             rayGlow 2s ease-in-out infinite alternate;
-}
-
-@keyframes rayFlow {
-  to {
-    stroke-dashoffset: -38;
-  }
-}
-
-@keyframes rayGlow {
-  from { opacity: .35; }
-  to { opacity: 1; }
-}
-
-/* وهج نهاية الأشعة عند الكلمات */
-
-.ray-point {
-  fill: #fff4d8;
-  filter:
-    drop-shadow(0 0 4px #fff)
-    drop-shadow(0 0 9px #ffb3d8)
-    drop-shadow(0 0 15px #ffc46c);
-
-  animation: pointGlow 2s ease-in-out infinite alternate;
-}
-
-@keyframes pointGlow {
-  from {
-    opacity: .35;
-    r: 2;
-  }
-  to {
-    opacity: 1;
-    r: 5;
-  }
-}
-
-/* الكلمات المحيطة */
-
-.word {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-
-  transform:
-    translate(-50%, -50%)
-    rotate(var(--angle))
-    translateY(calc(min(41vw, 275px) * -1));
-
-  white-space: nowrap;
-  z-index: 4;
-}
-
-.word-label {
-  display: block;
-  position: relative;
-
-  font-family: 'Amiri', serif;
-  font-size: clamp(16px, 3vw, 23px);
-  font-weight: bold;
-
-  color: #ffd9ef;
-  text-shadow: 0 0 8px #ff8bc9;
-
-  transform: rotate(calc(var(--angle) * -1));
-
-  animation:
-    counterRotate 45s linear infinite,
-    shining 3s ease-in-out infinite alternate;
-
-  animation-delay: 0s, var(--delay);
-}
-
-/* إبقاء الكلمات بوضع مقروء */
-
-@keyframes counterRotate {
-  from {
-    transform: rotate(calc(var(--angle) * -1));
-  }
-  to {
-    transform: rotate(calc(var(--angle) * -1 - 360deg));
-  }
-}
-
-/* إضاءة الكلمات */
-
-@keyframes shining {
-  from {
-    color: #ffc8e7;
-    text-shadow: 0 0 5px #ff8bc9;
-  }
-  to {
-    color: white;
-    text-shadow:
-      0 0 8px white,
-      0 0 20px #ffb3e1,
-      0 0 35px #ff48ae;
-  }
-}
-
-/* تناثر الورود والقلوب */
-
-.particle {
-  position: fixed;
-  z-index: 20;
-  pointer-events: none;
-  animation: scatter 2.5s ease-out forwards;
-}
-
-@keyframes scatter {
-  0% {
-    opacity: 1;
-    transform: translate(0,0) scale(.4) rotate(0);
-  }
-  100% {
-    opacity: 0;
-    transform:
-      translate(var(--x),var(--y))
-      scale(1.7)
-      rotate(var(--r));
-  }
-}
-
-/* توقيع المصمم */
-
-.signature {
-  position: fixed;
-  z-index: 30;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 23px;
-  font-weight: 700;
-  color: #39ff88;
-
-  text-shadow:
-    0 0 5px #39ff88,
-    0 0 12px #00ff66,
-    0 0 22px #00cc55;
-}
-
-.signature::before,
-.signature::after {
-  content: "";
-  position: absolute;
-  width: 30px;
-  height: 30px;
-  border: 1.5px solid #39ff88;
-  border-radius: 50%;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%,-50%) scale(.3);
-  animation: pulse 2s infinite;
-}
-
-.signature::after {
-  animation-delay: 1s;
-}
-
-@keyframes pulse {
-  0% {
-    opacity: .9;
-    transform: translate(-50%,-50%) scale(.3);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%,-50%) scale(2.8);
-  }
-}
-
-/* الهاتف */
-
-@media(max-width: 500px) {
-  .orbit {
-    width: 88vw;
-    height: 88vw;
-  }
-
-  .word {
-    transform:
-      translate(-50%, -50%)
-      rotate(var(--angle))
-      translateY(-44vw);
-  }
-
-  .center-love h1 {
-    font-size: 34px;
-  }
-}
-
-</style>
+    @media (max-width: 520px) {
+      .center-phrase-btn {
+        padding: 12px 20px;
+      }
+      .tap-hint {
+        bottom: 66px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
 </head>
-
 <body>
+  <canvas id="bgCanvas"></canvas>
 
-<div class="scene">
+  <main class="stage">
+    <div class="sunlight-core" aria-hidden="true"></div>
+    <div class="sunbeams" aria-hidden="true"></div>
 
-  <div class="orbit" id="orbit">
+    <div class="orbit-layer" id="orbitLayer" aria-hidden="true"></div>
 
-    <!-- الأشعة تنطلق من مركز المدار إلى الكلمات -->
-    <svg class="rays" id="rays"
-         viewBox="0 0 550 550"
-         preserveAspectRatio="none">
+    <button
+      id="phraseBtn"
+      class="center-phrase-btn"
+      type="button"
+      aria-label="فاطمة نبض قلبي، اضغط لنثر الورود والقلوب"
+    >
+      <span class="center-phrase-text">فاطمة نبض قلبي ❤️</span>
+    </button>
+  </main>
 
-      <defs>
-        <linearGradient id="rayGradient"
-                        x1="0" y1="1"
-                        x2="0" y2="0">
-          <stop offset="0%" stop-color="#ff8ac9" stop-opacity="0.05"/>
-          <stop offset="65%" stop-color="#ffb5d9" stop-opacity="0.55"/>
-          <stop offset="100%" stop-color="#fff4c4" stop-opacity="1"/>
-        </linearGradient>
-      </defs>
+  <div class="tap-hint">اضغط على العبارة لنثر الورود والقلوب</div>
 
-      <g id="rayLines"></g>
-      <g id="rayPoints"></g>
-
-    </svg>
-
+  <div class="designer-mark" title="Y">
+    <span class="y-pulse"></span>
+    <span class="y-pulse delay-1"></span>
+    <span class="y-pulse delay-2"></span>
+    <span class="designer-y">Y</span>
   </div>
 
-  <div class="center-love" id="love">
-    <h1>فاطمة نبض قلبي ❤️</h1>
-  </div>
+  <canvas id="fxCanvas"></canvas>
 
-</div>
+  <script>
+    (() => {
+      /* =========================================================
+         1. ROMANTIC MOONLIT GLOWING BEACH BACKGROUND
+      ========================================================= */
+      const bgCanvas = document.getElementById('bgCanvas');
+      const bgCtx = bgCanvas.getContext('2d');
 
-<div class="signature">Y</div>
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
 
-<script>
+      const stars = [];
+      const fireflies = [];
+      let shootingStar = null;
 
-/* الكلمات */
+      function initSceneEntities() {
+        stars.length = 0;
+        const starCount = Math.min(160, Math.floor((width * height) / 7500));
+        for (let i = 0; i < starCount; i++) {
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height * 0.56,
+            r: Math.random() * 1.6 + 0.4,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.02 + 0.008,
+          });
+        }
 
-const words = [
-  "الحب",
-  "الجمال",
-  "الأمان",
-  "الدفء",
-  "المودة",
-  "الرحمة",
-  "السيادة",
-  "الريادة",
-  "القيادة",
-  "المحبة"
-];
+        fireflies.length = 0;
+        const flyCount = Math.min(34, Math.max(16, Math.floor(width / 42)));
+        for (let i = 0; i < flyCount; i++) {
+          fireflies.push({
+            x: Math.random() * width,
+            y: height * (0.62 + Math.random() * 0.35),
+            r: Math.random() * 2.2 + 1,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: -Math.random() * 0.25 - 0.08,
+            phase: Math.random() * Math.PI * 2,
+            hue: Math.random() > 0.45 ? '170, 255, 235' : '255, 195, 225',
+          });
+        }
+      }
 
-const orbit = document.getElementById("orbit");
-const rayLines = document.getElementById("rayLines");
-const rayPoints = document.getElementById("rayPoints");
+      function resizeCanvases() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
 
-const svgNS = "http://www.w3.org/2000/svg";
+        bgCanvas.width = Math.floor(width * dpr);
+        bgCanvas.height = Math.floor(height * dpr);
+        bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-const orbitSize = 550;
-const center = orbitSize / 2;
-const radius = 275;
+        fxCanvas.width = Math.floor(width * dpr);
+        fxCanvas.height = Math.floor(height * dpr);
+        fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-words.forEach((word, i) => {
+        initSceneEntities();
+      }
 
-  const angle = i * 36;
-  const radians = angle * Math.PI / 180;
+      function drawBeachBackground(timeSec) {
+        const horizonY = height * 0.58;
+        const shoreY = height * 0.80;
 
-  /* حساب اتجاه الشعاع من المركز إلى الكلمة */
+        // Night sky gradient
+        const skyGrad = bgCtx.createLinearGradient(0, 0, 0, horizonY);
+        skyGrad.addColorStop(0, '#040615');
+        skyGrad.addColorStop(0.48, '#0f1335');
+        skyGrad.addColorStop(0.82, '#231942');
+        skyGrad.addColorStop(1, '#3c1f4b');
+        bgCtx.fillStyle = skyGrad;
+        bgCtx.fillRect(0, 0, width, horizonY + 2);
 
-  const x = center + Math.sin(radians) * radius;
-  const y = center - Math.cos(radians) * radius;
+        // Twinkling stars
+        for (const s of stars) {
+          const alpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(timeSec * 2.2 + s.phase));
+          bgCtx.beginPath();
+          bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          bgCtx.fillStyle = `rgba(255, 248, 235, ${alpha.toFixed(3)})`;
+          bgCtx.fill();
+        }
 
-  /* إنشاء الشعاع من نقطة المركز */
+        // Occasional shooting star
+        if (!shootingStar && Math.random() < 0.004) {
+          shootingStar = {
+            x: Math.random() * width * 0.7 + width * 0.1,
+            y: Math.random() * horizonY * 0.45,
+            vx: 6 + Math.random() * 4,
+            vy: 2 + Math.random() * 2,
+            life: 1,
+          };
+        }
+        if (shootingStar) {
+          bgCtx.save();
+          const grad = bgCtx.createLinearGradient(
+            shootingStar.x,
+            shootingStar.y,
+            shootingStar.x - shootingStar.vx * 8,
+            shootingStar.y - shootingStar.vy * 8
+          );
+          grad.addColorStop(0, `rgba(255, 245, 225, ${shootingStar.life})`);
+          grad.addColorStop(1, 'rgba(255, 245, 225, 0)');
+          bgCtx.strokeStyle = grad;
+          bgCtx.lineWidth = 2;
+          bgCtx.beginPath();
+          bgCtx.moveTo(shootingStar.x, shootingStar.y);
+          bgCtx.lineTo(shootingStar.x - shootingStar.vx * 8, shootingStar.y - shootingStar.vy * 8);
+          bgCtx.stroke();
+          bgCtx.restore();
 
-  const line = document.createElementNS(svgNS, "line");
+          shootingStar.x += shootingStar.vx;
+          shootingStar.y += shootingStar.vy;
+          shootingStar.life -= 0.025;
+          if (shootingStar.life <= 0) shootingStar = null;
+        }
 
-  line.setAttribute("x1", center);
-  line.setAttribute("y1", center);
-  line.setAttribute("x2", x);
-  line.setAttribute("y2", y);
-  line.setAttribute("class", "ray");
+        // Romantic glowing moon near the right-center horizon
+        const moonX = width * 0.74;
+        const moonY = horizonY * 0.46;
+        const moonR = Math.min(width, height) * 0.065;
 
-  line.style.animationDelay = (i * .25) + "s";
+        const moonHalo = bgCtx.createRadialGradient(moonX, moonY, moonR * 0.4, moonX, moonY, moonR * 4.2);
+        moonHalo.addColorStop(0, 'rgba(255, 244, 210, 0.55)');
+        moonHalo.addColorStop(0.35, 'rgba(255, 190, 210, 0.20)');
+        moonHalo.addColorStop(1, 'rgba(255, 190, 210, 0)');
+        bgCtx.fillStyle = moonHalo;
+        bgCtx.beginPath();
+        bgCtx.arc(moonX, moonY, moonR * 4.2, 0, Math.PI * 2);
+        bgCtx.fill();
 
-  rayLines.appendChild(line);
+        const moonBody = bgCtx.createRadialGradient(moonX - moonR * 0.25, moonY - moonR * 0.25, moonR * 0.1, moonX, moonY, moonR);
+        moonBody.addColorStop(0, '#fffdf4');
+        moonBody.addColorStop(0.8, '#ffe8b8');
+        moonBody.addColorStop(1, '#ffd4a3');
+        bgCtx.fillStyle = moonBody;
+        bgCtx.beginPath();
+        bgCtx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+        bgCtx.fill();
 
-  /* نقطة مضيئة عند نهاية الشعاع */
+        // Ocean water
+        const seaGrad = bgCtx.createLinearGradient(0, horizonY, 0, shoreY);
+        seaGrad.addColorStop(0, '#191944');
+        seaGrad.addColorStop(0.55, '#0b2545');
+        seaGrad.addColorStop(1, '#093855');
+        bgCtx.fillStyle = seaGrad;
+        bgCtx.fillRect(0, horizonY, width, shoreY - horizonY + 12);
 
-  const point = document.createElementNS(svgNS, "circle");
+        // Shimmering moon reflection on ocean waves
+        const shimmerBands = 24;
+        for (let i = 0; i < shimmerBands; i++) {
+          const t = i / shimmerBands;
+          const y = horizonY + t * (shoreY - horizonY);
+          const waveOffset = Math.sin(timeSec * 1.7 + i * 0.65) * (6 + t * 14);
+          const bandWidth = moonR * (0.9 + t * 2.2) + Math.sin(timeSec * 2.3 + i) * 10;
+          const alpha = (0.36 - t * 0.18) * (0.7 + 0.3 * Math.sin(timeSec * 3 + i));
+          bgCtx.fillStyle = `rgba(255, 234, 185, ${Math.max(0.05, alpha).toFixed(3)})`;
+          bgCtx.beginPath();
+          bgCtx.ellipse(moonX + waveOffset, y, bandWidth, 2 + t * 2.5, 0, 0, Math.PI * 2);
+          bgCtx.fill();
+        }
 
-  point.setAttribute("cx", x);
-  point.setAttribute("cy", y);
-  point.setAttribute("r", 3);
-  point.setAttribute("class", "ray-point");
+        // Wet sand & shoreline
+        const sandGrad = bgCtx.createLinearGradient(0, shoreY - 10, 0, height);
+        sandGrad.addColorStop(0, '#0a2b40');
+        sandGrad.addColorStop(0.32, '#131d33');
+        sandGrad.addColorStop(1, '#080b18');
+        bgCtx.fillStyle = sandGrad;
+        bgCtx.fillRect(0, shoreY - 10, width, height - shoreY + 10);
 
-  point.style.animationDelay = (i * .25) + "s";
+        // Bioluminescent glowing waves along the shore
+        for (let w = 0; w < 3; w++) {
+          const phase = timeSec * 1.15 + w * 1.8;
+          const tideShift = Math.sin(phase) * 9;
+          const baseY = shoreY - 6 + w * 11 + tideShift;
 
-  rayPoints.appendChild(point);
+          bgCtx.beginPath();
+          bgCtx.moveTo(0, baseY);
+          for (let x = 0; x <= width; x += 24) {
+            const y = baseY + Math.sin(x * 0.012 + phase) * 5 + Math.cos(x * 0.025 - phase) * 3;
+            bgCtx.lineTo(x, y);
+          }
+          bgCtx.strokeStyle = w === 0
+            ? 'rgba(110, 255, 235, 0.55)'
+            : w === 1
+              ? 'rgba(255, 165, 210, 0.32)'
+              : 'rgba(90, 225, 255, 0.25)';
+          bgCtx.lineWidth = w === 0 ? 3 : 2;
+          bgCtx.shadowColor = w === 1 ? '#ff85c0' : '#4df5ff';
+          bgCtx.shadowBlur = 14;
+          bgCtx.stroke();
+          bgCtx.shadowBlur = 0;
+        }
 
-  /* إنشاء الكلمة */
+        // Floating bioluminescent particles / fireflies
+        for (const f of fireflies) {
+          f.x += f.vx + Math.sin(timeSec + f.phase) * 0.15;
+          f.y += f.vy;
+          if (f.y < horizonY * 0.9) {
+            f.y = height * (0.88 + Math.random() * 0.12);
+            f.x = Math.random() * width;
+          }
+          if (f.x < 0) f.x = width;
+          if (f.x > width) f.x = 0;
 
-  const item = document.createElement("div");
-  const label = document.createElement("span");
+          const glowAlpha = 0.28 + 0.55 * (0.5 + 0.5 * Math.sin(timeSec * 2.5 + f.phase));
+          const orb = bgCtx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 4.5);
+          orb.addColorStop(0, `rgba(${f.hue}, ${glowAlpha.toFixed(3)})`);
+          orb.addColorStop(1, `rgba(${f.hue}, 0)`);
+          bgCtx.fillStyle = orb;
+          bgCtx.beginPath();
+          bgCtx.arc(f.x, f.y, f.r * 4.5, 0, Math.PI * 2);
+          bgCtx.fill();
+        }
+      }
 
-  item.className = "word";
-  label.className = "word-label";
+      /* =========================================================
+         2. ORBITING WORDS LIT BY CENTRAL SUNLIGHT
+      ========================================================= */
+      const words = [
+        'الحب',
+        'الجمال',
+        'الأمان',
+        'الدفئ',
+        'المودة',
+        'الرحمة',
+        'السيادة',
+        'الريادة',
+        'القيادة',
+        'المحبة',
+      ];
 
-  label.textContent = word;
+      const orbitLayer = document.getElementById('orbitLayer');
+      const wordElements = words.map((word) => {
+        const el = document.createElement('span');
+        el.className = 'orbit-word';
+        el.textContent = word;
+        orbitLayer.appendChild(el);
+        return el;
+      });
 
-  item.style.setProperty("--angle", angle + "deg");
-  item.style.setProperty("--delay", (i * .3) + "s");
+      function updateOrbitingWords(timeSec) {
+        const minDim = Math.min(width, height);
+        const radiusX = Math.min(width * 0.41, Math.max(132, minDim * 0.34));
+        const radiusY = Math.min(height * 0.35, Math.max(115, minDim * 0.30));
 
-  label.style.setProperty("--angle", angle + "deg");
-  label.style.setProperty("--delay", (i * .3) + "s");
+        // Slow, graceful circular/elliptical orbit
+        const baseAngle = timeSec * 0.24;
+        const beamAngle = (timeSec * (Math.PI * 2)) / 42;
 
-  item.appendChild(label);
-  orbit.appendChild(item);
+        wordElements.forEach((el, idx) => {
+          const angle = baseAngle + (idx / words.length) * Math.PI * 2;
+          const x = Math.cos(angle) * radiusX;
+          const y = Math.sin(angle) * radiusY;
 
-});
+          // Sunlight intensity cast from center phrase + rotating sunbeam sweep
+          const angleDiff = Math.cos(angle - beamAngle);
+          const sunBoost = 0.78 + 0.22 * (0.5 + 0.5 * angleDiff);
 
+          el.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+          el.style.opacity = (0.82 + 0.18 * sunBoost).toFixed(2);
+          el.style.filter = `brightness(${(0.95 + 0.45 * sunBoost).toFixed(2)})`;
+        });
+      }
 
-/* تناثر الورود والقلوب */
+      /* =========================================================
+         3. ROSES & HEARTS SCATTER ON CLICK
+      ========================================================= */
+      const fxCanvas = document.getElementById('fxCanvas');
+      const fxCtx = fxCanvas.getContext('2d');
+      const phraseBtn = document.getElementById('phraseBtn');
 
-const love = document.getElementById("love");
+      const particles = [];
+      const flowerShapes = ['🌹', '🌸', '🌺', '🌷', '💐', '🪷'];
+      const heartShapes = ['❤️', '💖', '💗', '💓', '💘', '💝', '🩷', '💜', '🩵', '🧡'];
+      const glowColors = [
+        '#ff4d94',
+        '#ff85b3',
+        '#ffd166',
+        '#ff6b6b',
+        '#c77dff',
+        '#72efdd',
+        '#ff9f1c',
+      ];
 
-const symbols = [
-  "🌹", "❤️", "💖", "💕", "🌷",
-  "💗", "🌸", "💞", "💐", "✨",
-  "💘", "🌺", "🩷", "🌼"
-];
+      function spawnBurst(originX, originY) {
+        const count = 42;
+        for (let i = 0; i < count; i++) {
+          const isHeart = Math.random() > 0.45;
+          const pool = isHeart ? heartShapes : flowerShapes;
+          const symbol = pool[Math.floor(Math.random() * pool.length)];
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.6 + Math.random() * 6.8;
 
-love.addEventListener("click", (event) => {
+          particles.push({
+            x: originX + (Math.random() - 0.5) * 30,
+            y: originY + (Math.random() - 0.5) * 18,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.2,
+            gravity: 0.065 + Math.random() * 0.04,
+            drag: 0.985,
+            size: 18 + Math.random() * 20,
+            rotation: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.12,
+            alpha: 1,
+            decay: 0.008 + Math.random() * 0.007,
+            symbol,
+            glow: glowColors[Math.floor(Math.random() * glowColors.length)],
+          });
+        }
+      }
 
-  const x = event.clientX;
-  const y = event.clientY;
+      function updateAndDrawParticles() {
+        fxCtx.clearRect(0, 0, width, height);
 
-  for (let i = 0; i < 35; i++) {
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.rotSpeed;
+          p.alpha -= p.decay;
 
-    const particle = document.createElement("div");
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
 
-    particle.className = "particle";
+          fxCtx.save();
+          fxCtx.globalAlpha = Math.max(0, p.alpha);
+          fxCtx.translate(p.x, p.y);
+          fxCtx.rotate(p.rotation);
+          fxCtx.font = `${p.size}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+          fxCtx.textAlign = 'center';
+          fxCtx.textBaseline = 'middle';
+          fxCtx.shadowColor = p.glow;
+          fxCtx.shadowBlur = 12;
+          fxCtx.fillText(p.symbol, 0, 0);
+          fxCtx.restore();
+        }
+      }
 
-    particle.textContent =
-      symbols[Math.floor(Math.random() * symbols.length)];
+      phraseBtn.addEventListener('click', (e) => {
+        const rect = phraseBtn.getBoundingClientRect();
+        const cx = e.clientX || rect.left + rect.width / 2;
+        const cy = e.clientY || rect.top + rect.height / 2;
+        spawnBurst(cx, cy);
+      });
 
-    particle.style.left = x + "px";
-    particle.style.top = y + "px";
+      /* =========================================================
+         4. ANIMATION LOOP
+      ========================================================= */
+      function animate(now) {
+        const timeSec = now * 0.001;
+        drawBeachBackground(timeSec);
+        updateOrbitingWords(timeSec);
+        updateAndDrawParticles();
+        requestAnimationFrame(animate);
+      }
 
-    particle.style.fontSize =
-      (16 + Math.random() * 25) + "px";
-
-    const angle = Math.random() * Math.PI * 2;
-    const distance = 80 + Math.random() * 230;
-
-    particle.style.setProperty(
-      "--x",
-      Math.cos(angle) * distance + "px"
-    );
-
-    particle.style.setProperty(
-      "--y",
-      Math.sin(angle) * distance + "px"
-    );
-
-    particle.style.setProperty(
-      "--r",
-      (Math.random() * 720 - 360) + "deg"
-    );
-
-    document.body.appendChild(particle);
-
-    setTimeout(() => {
-      particle.remove();
-    }, 2600);
-
-  }
-
-});
-
-</script>
-
+      window.addEventListener('resize', resizeCanvases);
+      resizeCanvases();
+      requestAnimationFrame(animate);
+    })();
+  </script>
 </body>
 </html>
- 
+```
